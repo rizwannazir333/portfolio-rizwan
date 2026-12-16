@@ -263,7 +263,6 @@ footer a{color:var(--muted)}
       <span class="tag">Research project</span>
       <div class="row"><h3>Heart Disease Risk Prediction Using Machine Learning and Deep Learning</h3><span class="when">Jul 2025 – Jul 2026</span></div>
       <p class="sub">Final Year Project, BS Hons Software Engineering · Grade A</p>
-      <p>I compared Logistic Regression, Random Forest and a neural network (TensorFlow/Keras, with dropout) on 13 clinical features from 597 patient records. The three probabilities are averaged into a Low, Medium or High risk level and shown in a Flask web application.</p>
       <div class="actions">
         <a class="btn primary" href="app/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Try the live app</a>
         <a class="btn" href="https://github.com/rizwannazir333/heart-disease-prediction-final-year-project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6L4 12l4.6-4.6L7.2 6 1.2 12l6 6zm6.8 0L20 12l-4.6-4.6L16.8 6l6 6-6 6z"/></svg>Code and README</a>
@@ -282,10 +281,11 @@ footer a{color:var(--muted)}
         <figcaption>Demo (16 s): log in, enter a patient record, get a risk level with each model's probability, and view the saved history. The patients are sample records from the project dataset.</figcaption>
       </figure>
       <ul class="pts">
-        <li>Evaluated with repeated stratified 5-fold cross-validation and reported recall, F1-score and confusion matrices, because a missed disease case is the costliest error.</li>
-        <li>Half of the records had missing values. I compared dropping those rows with median imputation done inside each fold, so no information leaked from validation data. Imputation kept all records, gave similar scores and roughly halved the variation between folds.</li>
-        <li>Measured permutation feature importance on held-out folds. A linear model and a tree model independently ranked major vessels, chest pain type and thalassemia among the strongest predictors.</li>
-        <li>Wrote a model card covering intended use and limitations, plus data tests and continuous integration on GitHub Actions.</li>
+        <li>Compared logistic regression, a random forest and a neural network with dropout (TensorFlow/Keras) on 13 clinical features from 597 patient records, and averaged their probabilities into three risk levels.</li>
+        <li>With repeated stratified 5-fold cross-validation, logistic regression and the random forest reached ROC-AUC 0.90 (accuracy 0.82–0.83); recall stayed below precision, the main weakness to address.</li>
+        <li>Half the records had missing values; median imputation fitted inside each training fold kept all 597 records, matched the scores of dropping them and roughly halved the variation between folds.</li>
+        <li>Measured permutation feature importance on held-out folds; both models ranked major vessels, chest pain type and thalassemia among the strongest predictors.</li>
+        <li>Wrote a model card on intended use and limitations; built a Flask and MySQL web app with tests and CI.</li>
       </ul>
       <details class="more">
         <summary>Detailed results: cross-validation table and feature importance</summary>
@@ -317,7 +317,6 @@ footer a{color:var(--muted)}
       <span class="tag">NLP project</span>
       <div class="row"><h3>Emotion Detection from Text</h3><span class="when">Nov 2026</span></div>
       <p class="sub">Personal project</p>
-      <p>A model that reads a sentence and predicts its emotion: sadness, joy, love, anger, fear or surprise. I trained it on 16,000 sentences with TF-IDF and logistic regression, and used it to answer two questions: does it recognise rare emotions, and what happens when some training labels are wrong?</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/rizwannazir333/portfolio-rizwan/tree/main/emotion-detection-nlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6L4 12l4.6-4.6L7.2 6 1.2 12l6 6zm6.8 0L20 12l-4.6-4.6L16.8 6l6 6-6 6z"/></svg>Code and README</a>
       </div>
@@ -331,10 +330,9 @@ footer a{color:var(--muted)}
         <figcaption>Left: F1-score for each emotion, standard and balanced model. Right: average F1 as more training labels are made wrong.</figcaption>
       </figure>
       <ul class="pts">
-        <li>Rare emotions were the weak point: the standard model scored only 0.39 F1 on <i>surprise</i> (572 of 16,000 training sentences), even though its average looked fine.</li>
-        <li>Balanced class weights, which give rare emotions more weight in training, raised <i>surprise</i> to 0.71 and <i>love</i> from 0.61 to 0.79.</li>
-        <li>Wrong labels slowly damage the model: each extra 10% of wrong labels cost about 0.04 average F1.</li>
-        <li>The model is easy to explain: its strongest words make sense, for example "terrified" and "nervous" for <i>fear</i>.</li>
+        <li>Built a model that predicts the emotion of a sentence (6 emotions) with TF-IDF and logistic regression, trained on 16,000 sentences.</li>
+        <li>Rare emotions were the weak point: balanced class weights raised F1 for <i>surprise</i> from 0.39 to 0.71 and average F1 from 0.72 to 0.83.</li>
+        <li>Made 10–30% of training labels wrong on purpose; average F1 fell step by step from 0.83 to 0.71.</li>
       </ul>
       <ul class="chips" aria-label="Tools used">
         <li>Python</li><li>scikit-learn</li><li>Hugging Face Datasets</li><li>Matplotlib</li>
@@ -343,9 +341,8 @@ footer a{color:var(--muted)}
 
     <article class="card project">
       <span class="tag">Software project</span>
-      <div class="row"><h3>Local LLM Writing Assistant, built three ways</h3><span class="when">Nov 2026</span></div>
+      <div class="row"><h3>Local LLM Writing Assistant: one application built three ways</h3><span class="when">Nov 2026</span></div>
       <p class="sub">Personal project</p>
-      <p>An offline assistant that drafts emails and corrects English grammar, running on a 4-bit quantized 4B model through Ollama, so no text leaves the computer. I built the same application three times to compare what each framework adds.</p>
       <div class="actions">
         <a class="btn primary" href="llm-demo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>See recorded runs</a>
         <a class="btn" href="https://github.com/rizwannazir333/langgraph-writing-assistant#workflow-graph">Workflow graph</a>
@@ -356,9 +353,9 @@ footer a{color:var(--muted)}
         <li><a href="https://github.com/rizwannazir333/langgraph-writing-assistant">Part 3: LangGraph</a><code>self-review loop, human approval, parallel correction</code></li>
       </ul>
       <ul class="pts">
-        <li>The LangGraph version drafts an email, reviews and fixes its own output, looks up real dates with tools, and waits for human approval before finishing.</li>
-        <li>Added a guardrail that removes promises the model invents in emails.</li>
-        <li>Prepared lesson slides that teach LangChain and LangGraph step by step, with this project as the example.</li>
+        <li>Built the same offline email-drafting and grammar-correction assistant with plain Ollama, LangChain and LangGraph on a 4-bit quantized 4B-parameter model, to compare what each framework adds.</li>
+        <li>The LangGraph version reviews and corrects its own drafts, calls tools, waits for human approval and processes sentences in parallel with caching.</li>
+        <li>Prepared lesson slides that teach LangChain and LangGraph using this project as the running example.</li>
       </ul>
       <ul class="chips" aria-label="Tools used">
         <li>Python</li><li>Ollama</li><li>LangChain</li><li>LangGraph</li><li>Pydantic</li><li>GitHub Actions</li>
@@ -368,34 +365,38 @@ footer a{color:var(--muted)}
   <section id="education" class="edu" aria-labelledby="education-h">
     <div class="sec-h"><h2 id="education-h">Education</h2></div>
     <div class="card">
-      <div class="row"><h3>BS Hons Software Engineering, Virtual University of Pakistan</h3><span class="when">2023 – 2026</span></div>
-      <p class="sub">CGPA 3.66 / 4.00 · Final year project: Grade A · Completed August 2026</p>
-      <p style="margin:0">Relevant courses: Artificial Intelligence, Machine Learning, Data Structures and Algorithms, Database Systems, Software Engineering.</p>
+      <div class="row"><h3>BS Hons Software Engineering</h3><span class="when">2023 – 2026</span></div>
+      <p class="sub">Virtual University of Pakistan, Lahore, Pakistan</p>
+      <p style="margin:0">CGPA 3.66 / 4.00 · Final year project: Grade A · Completed August 2026</p>
+      <p style="margin:6px 0 0">Relevant courses: Artificial Intelligence, Machine Learning, Data Structures &amp; Algorithms, Database Systems, Software Engineering</p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="row"><h3>BS Hons Food Science and Technology</h3><span class="when">2013 – 2017</span></div>
+      <p class="sub" style="margin:0">Government College University Faisalabad (GCUF), Faisalabad, Pakistan</p>
     </div>
   </section>
   <section id="research" aria-labelledby="interests">
     <div class="sec-h"><h2 id="interests">Research interests</h2></div>
     <ul class="interests">
-      <li><b>Trustworthy and explainable AI</b>Faithful, stable explanations and well-calibrated predictions, tested with the people who use them.</li>
-      <li><b>Machine learning for healthcare</b>Risk prediction that holds up across patient groups and hospitals.</li>
-      <li><b>Human-centred NLP and large language models</b>How the quality of human feedback shapes NLP models; LLM agents with human approval; extracting information from text, including clinical notes.</li>
-      <li><b>Computer vision</b>Image classification and analysis, including medical imaging.</li>
-      <li><b>Data-centric AI</b>Learning from missing, imbalanced, small or noisy data, and building high-quality annotated datasets.</li>
-      <li><b>Robust evaluation and generalisation</b>Testing whether models still work beyond their training data, across groups and settings.</li>
+      <li><b>Trustworthy and explainable AI</b>Faithful, stable explanations and well-calibrated predictions, tested with the people who use them</li>
+      <li><b>Machine learning for healthcare</b>Risk prediction that holds up across patient groups and hospitals</li>
+      <li><b>Human-centred NLP and large language models</b>How the quality of human feedback shapes NLP models; LLM agents with human approval</li>
+      <li><b>Computer vision</b>Image classification and analysis, including medical imaging</li>
+      <li><b>Data-centric AI</b>Learning from missing, imbalanced, small or noisy data, and building high-quality annotated datasets</li>
+      <li><b>Robust evaluation and generalisation</b>Testing whether models still work beyond their training data, across groups and settings</li>
     </ul>
   </section>
   <section id="skills" aria-labelledby="skills-h">
-    <div class="sec-h"><h2 id="skills-h">Skills and languages</h2></div>
+    <div class="sec-h"><h2 id="skills-h">Technical skills</h2></div>
     <div class="skillgrid">
-      <div class="skill"><h3>Machine learning</h3><ul class="chips"><li>Logistic regression</li><li>Random forests</li><li>Feature engineering</li><li>Hyperparameter tuning</li><li>Cross-validation</li><li>Missing-data imputation</li></ul></div>
-      <div class="skill"><h3>Deep learning and computer vision</h3><ul class="chips"><li>Neural networks</li><li>Dropout regularisation</li><li>Computer vision</li><li>TensorFlow</li><li>Keras</li></ul></div>
-      <div class="skill"><h3>Model evaluation and explainability</h3><ul class="chips"><li>ROC-AUC</li><li>Precision and recall</li><li>F1-score</li><li>Confusion matrices</li><li>Permutation feature importance</li><li>Model cards</li></ul></div>
-      <div class="skill"><h3>NLP, LLMs and agents</h3><ul class="chips"><li>NLP</li><li>Chatbots</li><li>Few-shot prompting</li><li>Structured output</li><li>Tool-using agents</li><li>Human-in-the-loop</li><li>Ollama</li><li>LangChain</li><li>LangGraph</li><li>Pydantic</li></ul></div>
-      <div class="skill"><h3>Python and data tools</h3><ul class="chips"><li>Python</li><li>Pandas</li><li>NumPy</li><li>scikit-learn</li><li>Matplotlib</li><li>Seaborn</li><li>Jupyter</li><li>Hugging Face Datasets</li><li>Data annotation and label quality</li></ul></div>
-      <div class="skill"><h3>Data science and analytics</h3><ul class="chips"><li>Exploratory data analysis</li><li>Statistics</li><li>Time-series forecasting</li><li>Root-cause analysis</li><li>Data quality checks</li><li>KPI dashboards and reporting</li><li>SQL</li><li>Report automation with Python</li></ul></div>
-      <div class="skill"><h3>Software engineering and automation</h3><ul class="chips"><li>Flask</li><li>SQL</li><li>MySQL</li><li>Git and GitHub</li><li>GitHub Actions (CI)</li><li>pytest</li></ul></div>
+      <div class="skill"><h3>ML methods</h3><p style="margin:0">Logistic regression, random forests, neural networks, cross-validation, imputation, feature engineering, hyperparameter tuning</p></div>
+      <div class="skill"><h3>Data science</h3><p style="margin:0">Exploratory data analysis, statistics, time-series forecasting, root-cause analysis, data quality checks, KPI dashboards and reporting, SQL, report automation with Python</p></div>
+      <div class="skill"><h3>AI areas</h3><p style="margin:0">Computer vision, NLP, chatbots, data annotation and label quality, explainable AI, data science for food manufacturing</p></div>
+      <div class="skill"><h3>Evaluation</h3><p style="margin:0">ROC-AUC, precision, recall, F1-score, confusion matrices, permutation feature importance, model cards</p></div>
+      <div class="skill"><h3>ML libraries</h3><p style="margin:0">scikit-learn, TensorFlow, Keras, Pandas, NumPy, Matplotlib, Seaborn, Hugging Face Datasets</p></div>
+      <div class="skill"><h3>LLMs</h3><p style="margin:0">Few-shot prompting, structured output, tool-using agents, human-in-the-loop; Ollama, LangChain, LangGraph, Pydantic</p></div>
+      <div class="skill"><h3>Software</h3><p style="margin:0">Python, SQL, Flask, MySQL, Git, GitHub Actions (CI), pytest, Jupyter</p></div>
     </div>
-    <p class="lang"><b>Languages:</b> English, B2 (CEFR) in listening, reading, speaking and writing.</p>
   </section>
   <section id="food-qa" aria-labelledby="food-qa-h">
     <div class="sec-h"><h2 id="food-qa-h">Food quality assurance experience</h2></div>
